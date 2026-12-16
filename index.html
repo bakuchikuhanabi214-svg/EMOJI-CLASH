@@ -2415,7 +2415,7 @@ setTimeout(async()=>{try{if(TEST)return;await FBREADY;const GIFTU={'71b016c8ce26
  alert('🎁 '+LL('運営から称号が届きました: ','A title from the team has arrived: ','ងារពីក្រុមការងារបានមកដល់: ')+need.map(id=>tname(id)||id).join('、')+'\n'+LL('称号の画面から装備できます。','You can equip it from the Titles screen.','អ្នកអាចពាក់វាពីអេក្រង់ងារ។'))}catch(e){}},2500);
 /* ---- 個別配布(ギフトリンク emojiclash.com/#gift=コード)。コードのハッシュだけを持つ ---- */
 setTimeout(async()=>{try{const m=location.hash.match(/[#&]gift=([A-Z0-9]{6,20})/);if(!m||TEST)return;history.replaceState(null,'',location.pathname+location.search);
- const GIFTC={'5866a0be10d2ca438b5b346c3bae522a236c539921f394b513135a87d2eefd85':{tg:['uh3'],mh:1}};
+ const GIFTC={}; /* 有効なギフトコードなし(2026/12/17 ミリ残りのリンクは無効化) */
  const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ecgift|'+m[1])),h=Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join(''),g=GIFTC[h];
  if(!g){alert(LL('このギフトコードは使えません。','This gift code is not valid.','លេខកូដអំណោយនេះមិនត្រឹមត្រូវ។'));return}
  const r=mut(()=>{if(g.mh)S.mh=Math.max(S.mh,g.mh);(g.tg||[]).forEach(id=>{if(tinfo(id)&&!S.tg.includes(id))S.tg.push(id)})});
