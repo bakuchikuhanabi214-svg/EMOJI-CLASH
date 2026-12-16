@@ -2407,6 +2407,12 @@ try{const o=JSON.parse(localStorage.getItem(KEY)||'null');
 if(TEST){try{OFF=Math.floor(+localStorage.getItem(KEY+'_off'))||0}catch(e){}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(Object.assign({v:4,s:sig4(S)},S)))}catch(e){}};
 const today=()=>Math.floor((Date.now()+OFF*864e5+324e5)/864e5); /* 日本時間の日付 */
+/* ---- 個別配布(アカウント指定)。UIDのハッシュだけを持つ。Googleでログインしている本人の端末に自動で届く ---- */
+setTimeout(async()=>{try{if(TEST)return;await FBREADY;const GIFTU={'71b016c8ce2643c99f42177385b7f30ba6a41f5c8e47819d8e6bb010a9bd81b6':{tg:['uh3'],mh:1}};
+ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ecuid|'+PID)),h=Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join(''),g=GIFTU[h];if(!g)return;
+ const need=(g.tg||[]).filter(id=>tinfo(id)&&!S.tg.includes(id));if(!need.length)return;
+ mut(()=>{if(g.mh)S.mh=Math.max(S.mh,g.mh);need.forEach(id=>S.tg.push(id))});
+ alert('🎁 '+LL('運営から称号が届きました: ','A title from the team has arrived: ','ងារពីក្រុមការងារបានមកដល់: ')+need.map(id=>tname(id)||id).join('、')+'\n'+LL('称号の画面から装備できます。','You can equip it from the Titles screen.','អ្នកអាចពាក់វាពីអេក្រង់ងារ។'))}catch(e){}},2500);
 /* ---- 個別配布(ギフトリンク emojiclash.com/#gift=コード)。コードのハッシュだけを持つ ---- */
 setTimeout(async()=>{try{const m=location.hash.match(/[#&]gift=([A-Z0-9]{6,20})/);if(!m||TEST)return;history.replaceState(null,'',location.pathname+location.search);
  const GIFTC={'5866a0be10d2ca438b5b346c3bae522a236c539921f394b513135a87d2eefd85':{tg:['uh3'],mh:1}};
